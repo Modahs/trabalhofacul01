@@ -45,7 +45,6 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
 <div class="controls"><input id="character" type="text" placeholder="Ex.: Rick Sanchez" aria-label="Nome do personagem"><button onclick="character()">Buscar</button></div><div class="result" id="characterResult" aria-live="polite"></div></article>
 </section>
 </main>
-<footer>Projeto demonstrativo para estudo de JavaScript e APIs. Os serviços são externos e podem ter limites ou ficar temporariamente indisponíveis. <br>APIs: Open-Meteo · Frankfurter · Dog CEO · Cat Fact Ninja · JSONPlaceholder · Rick and Morty API.</footer>
 <script>
 async function request(url){const r=await fetch(url);if(!r.ok)throw new Error("A API respondeu com erro ("+r.status+").");return r.json()}
 function show(id,html){document.getElementById(id).innerHTML=html}

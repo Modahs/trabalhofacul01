@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131f">
+<title>APIverse — 6 APIs gratuitas</title>
+<style>
+:root{--bg:#0d1020;--panel:#171b2e;--panel2:#1d2339;--text:#f4f5ff;--muted:#a8aec8;--accent:#a78bfa;--cyan:#67e8f9;--line:#303751;--good:#86efac;--bad:#fca5a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28204b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1180px;margin:auto;padding:38px 24px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#111327;font-size:23px;font-weight:900}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:0;letter-spacing:-1.5px}header p{color:var(--muted);margin:7px 0 0}.pill{border:1px solid #4c4772;background:#211e3a;color:#d9d0ff;padding:8px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:0 24px 50px}.intro{display:flex;justify-content:space-between;align-items:end;margin:14px 0 20px;gap:16px}.intro h2{margin:0;font-size:20px}.intro span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:19px;min-height:250px;box-shadow:0 12px 35px #0002}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#2b2b4a;font-size:20px}.tag{font-size:11px;color:var(--cyan);border:1px solid #34515e;padding:4px 8px;border-radius:999px}
+h3{margin:0;font-size:17px}.desc{color:var(--muted);font-size:13px;margin:5px 0 15px;min-height:38px}
+button{border:0;background:linear-gradient(100deg,var(--accent),#7dd3fc);color:#101323;font-weight:750;padding:10px 14px;border-radius:11px;cursor:pointer;font-size:13px}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+input,select{width:100%;background:#101528;border:1px solid #3b4563;color:var(--text);padding:10px 11px;border-radius:10px;margin:0 0 9px;font:inherit;font-size:13px}
+.controls{display:flex;gap:8px;align-items:center}.controls input{margin:0;min-width:0}.controls button{white-space:nowrap}
+.result{margin-top:14px;padding:12px;background:#101528;border:1px solid #303a57;border-radius:12px;color:#e5e7f5;font-size:13px;min-height:45px;overflow-wrap:anywhere}.result:empty{display:none}.result img{max-width:100%;max-height:175px;object-fit:cover;border-radius:9px;display:block;margin:5px auto}
+.muted{color:var(--muted)}.big{font-size:28px;font-weight:800;letter-spacing:-1px}.small{font-size:12px;color:var(--muted)}.error{color:var(--bad)}.success{color:var(--good)}
+footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-size:12px}a{color:var(--cyan)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){header{align-items:flex-start;flex-direction:column;padding-top:27px}.grid{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.card{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>APIverse</h1><p>Um pequeno universo de dados, direto do seu navegador.</p></div></div><div class="pill">6 APIs gratuitas · sem cadastro</div></header>
+<main>
+<div class="intro"><h2>Explore as APIs</h2><span>Escolha uma ferramenta e clique para carregar os dados.</span></div>
+<section class="grid">
+<article class="card"><div class="card-top"><div class="icon">☀️</div><span class="tag">CLIMA</span></div><h3>Previsão do tempo</h3><p class="desc">Consulte a temperatura atual usando coordenadas geográficas.</p>
+<div class="controls"><input id="lat" type="number" step="any" value="-16.6869" aria-label="Latitude"><input id="lon" type="number" step="any" value="-49.2648" aria-label="Longitude"></div><button onclick="weather()">Consultar clima</button><div class="result" id="weatherResult" aria-live="polite"></div></article>
+
+<article class="card"><div class="card-top"><div class="icon">💱</div><span class="tag">CÂMBIO</span></div><h3>Conversor de moedas</h3><p class="desc">Veja uma taxa de câmbio recente entre duas moedas.</p>
+<div class="controls"><select id="from"><option>USD</option><option>BRL</option><option>EUR</option><option>GBP</option><option>JPY</option></select><select id="to"><option>BRL</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option></select></div><button onclick="currency()">Ver cotação</button><div class="result" id="currencyResult" aria-live="polite"></div></article>
+
+<article class="card"><div class="card-top"><div class="icon">🐶</div><span class="tag">IMAGENS</span></div><h3>Foto de cachorro</h3><p class="desc">Receba uma imagem aleatória de cachorro.</p><button onclick="dog()">Mostrar cachorro</button><div class="result" id="dogResult" aria-live="polite"></div></article>
+
+<article class="card"><div class="card-top"><div class="icon">🐱</div><span class="tag">CURIOSIDADES</span></div><h3>Fato sobre gatos</h3><p class="desc">Descubra uma curiosidade aleatória sobre felinos.</p><button onclick="catFact()">Descobrir fato</button><div class="result" id="catResult" aria-live="polite"></div></article>
+
+<article class="card"><div class="card-top"><div class="icon">📝</div><span class="tag">EXEMPLO REST</span></div><h3>Post aleatório</h3><p class="desc">Carregue um post de demonstração com título e texto.</p><button onclick="post()">Carregar post</button><div class="result" id="postResult" aria-live="polite"></div></article>
+
+<article class="card"><div class="card-top"><div class="icon">🛸</div><span class="tag">PERSONAGENS</span></div><h3>Rick and Morty</h3><p class="desc">Pesquise personagens da série pelo nome.</p>
+<div class="controls"><input id="character" type="text" placeholder="Ex.: Rick Sanchez" aria-label="Nome do personagem"><button onclick="character()">Buscar</button></div><div class="result" id="characterResult" aria-live="polite"></div></article>
+</section>
+</main>
+<footer>Projeto demonstrativo para estudo de JavaScript e APIs. Os serviços são externos e podem ter limites ou ficar temporariamente indisponíveis. <br>APIs: Open-Meteo · Frankfurter · Dog CEO · Cat Fact Ninja · JSONPlaceholder · Rick and Morty API.</footer>
+<script>
+async function request(url){const r=await fetch(url);if(!r.ok)throw new Error("A API respondeu com erro ("+r.status+").");return r.json()}
+function show(id,html){document.getElementById(id).innerHTML=html}
+function fail(id,e){show(id,'<span class="error">Não foi possível carregar os dados. '+e.message+'</span>')}
+async function weather(){const id="weatherResult";show(id,"Carregando…");try{const lat=Number(document.getElementById("lat").value),lon=Number(document.getElementById("lon").value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("Informe latitude (-90 a 90) e longitude (-180 a 180) válidas.");const d=await request(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`);show(id,`<div class="big">${d.current.temperature_2m} °C</div><div>Umidade: ${d.current.relative_humidity_2m}%</div><div>Vento: ${d.current.wind_speed_10m} km/h</div><div class="small">Horário dos dados: ${d.current.time.replace("T"," ")}</div>`)}catch(e){fail(id,e)}}
+async function currency(){const id="currencyResult";show(id,"Consultando…");try{const a=document.getElementById("from").value,b=document.getElementById("to").value;if(a===b){show(id,`1 ${a} = 1 ${b}`);return}const d=await request(`https://api.frankfurter.dev/v1/latest?base=${a}&symbols=${b}`);show(id,`<div class="big">${d.rates[b].toLocaleString("pt-BR",{maximumFractionDigits:4})} ${b}</div><div>para cada 1 ${a}</div><div class="small">Referência: ${d.date}</div>`)}catch(e){fail(id,e)}}
+async function dog(){const id="dogResult";show(id,"Buscando imagem…");try{const d=await request("https://dog.ceo/api/breeds/image/random");show(id,`<img src="${d.message}" alt="Foto aleatória de cachorro"><div class="small">${d.status==="success"?"Imagem carregada!":""}</div>`)}catch(e){fail(id,e)}}
+async function catFact(){const id="catResult";show(id,"Buscando curiosidade…");try{const d=await request("https://catfact.ninja/fact");show(id,`<p>${d.fact}</p><div class="small">Curiosidade aleatória · ${d.length} caracteres</div>`)}catch(e){fail(id,e)}}
+async function post(){const id="postResult";show(id,"Carregando post…");try{const n=Math.floor(Math.random()*100)+1,d=await request(`https://jsonplaceholder.typicode.com/posts/${n}`);show(id,`<strong>#${d.id} — ${d.title}</strong><p>${d.body}</p><div class="small">Usuário de demonstração: ${d.userId}</div>`)}catch(e){fail(id,e)}}
+async function character(){const id="characterResult";show(id,"Procurando…");try{const q=document.getElementById("character").value.trim();if(!q)throw new Error("Digite o nome de um personagem.");const d=await request("https://rickandmortyapi.com/api/character/?name="+encodeURIComponent(q));const c=d.results[0];show(id,`<div class="controls"><img style="width:82px;height:82px;object-fit:cover;border-radius:12px" src="${c.image}" alt="${c.name}"><div><strong>${c.name}</strong><div>${c.species} · ${c.status}</div><div class="small">${c.origin.name}</div></div></div>`)}catch(e){fail(id,e)}}
+</script>
+</body>
+</html>
